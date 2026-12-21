@@ -3,7 +3,6 @@
 src/
 docs/
 build.mjs
-README.md
 .pnotes/
 node_modules/
 .DS_Store
