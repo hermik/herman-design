@@ -15,6 +15,8 @@
 | ![Four elements](screenshots/four-elements.jpg) | ![Type](screenshots/type.jpg) |
 | ![Type in practice](screenshots/practice.jpg) | ![Form](screenshots/form.jpg) |
 
+![An edge you can feel](screenshots/edges.jpg)
+
 ![Convert it to your brand](screenshots/calc.jpg)
 
 Fonts: [Jost](https://fonts.google.com/specimen/Jost) and [Sansita](https://fonts.google.com/specimen/Sansita), SIL Open Font License (`fonts/OFL-*.txt`).

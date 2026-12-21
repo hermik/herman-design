@@ -8,7 +8,7 @@
 
 <link rel="preload" href="../fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/sansita-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=d25ad47b">
+<link rel="stylesheet" href="../style.css?v=6cfceb8e">
 </head>
 <body>
 
@@ -178,7 +178,39 @@ principal</code>
     </div>
   </section>
 
-  <section class="band paper">
+  <section class="band paper" id="edges">
+    <div class="in">
+      <div class="intro">
+        <h2>Un borde que se siente</h2>
+        <p>Un borde sutil o una sombra muy nítida. La tarea es la misma: separar el borde del fondo para que el canto claro de una foto o un panel no se funda con la página blanca. Invisible de lejos, sostiene la forma de cerca.</p>
+      </div>
+      <div class="edges">
+          <figure class="edge e-none">
+            <div class="shot"><img src="../assets/edge-photo.jpg" alt="Un lago helado bajo picos nevados" width="1200" height="900" loading="lazy"></div>
+            <div class="zoom" aria-hidden="true"><div class="shot"><img src="../assets/edge-photo.jpg" alt="" width="1200" height="900" loading="lazy"></div></div>
+            <figcaption><b>Sin borde</b><span>El hielo claro del borde inferior se funde con la página. La foto pierde su forma.</span></figcaption>
+          </figure>
+          <figure class="edge e-line">
+            <div class="shot"><img src="../assets/edge-photo.jpg" alt="Un lago helado bajo picos nevados" width="1200" height="900" loading="lazy"></div>
+            <div class="zoom" aria-hidden="true"><div class="shot"><img src="../assets/edge-photo.jpg" alt="" width="1200" height="900" loading="lazy"></div></div>
+            <figcaption><b>Borde sutil</b><span>Una línea interior de 1px en el color oscuro de la paleta al 16%, y una línea de luz arriba. Se ve la forma, no un marco.</span></figcaption>
+            <code>box-shadow:
+  inset 0 0 0 1px rgb(oscuro / 0.16),
+  inset 0 1px 0 rgb(255 255 255 / 0.28);</code>
+          </figure>
+          <figure class="edge e-sharp">
+            <div class="shot"><img src="../assets/edge-photo.jpg" alt="Un lago helado bajo picos nevados" width="1200" height="900" loading="lazy"></div>
+            <div class="zoom" aria-hidden="true"><div class="shot"><img src="../assets/edge-photo.jpg" alt="" width="1200" height="900" loading="lazy"></div></div>
+            <figcaption><b>Sombra muy nítida</b><span>Una sombra sin desenfoque, 1px hacia abajo, y un contorno apenas visible. El borde se recorta como una hoja sobre papel.</span></figcaption>
+            <code>box-shadow:
+  0 0 0 1px rgb(oscuro / 0.07),
+  0 1px 0 rgb(oscuro / 0.22);</code>
+          </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dom light">
     <div class="in">
       <div class="intro">
         <h2>Aire</h2>

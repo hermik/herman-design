@@ -8,7 +8,7 @@
 
 <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sansita-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=d25ad47b">
+<link rel="stylesheet" href="style.css?v=6cfceb8e">
 </head>
 <body>
 
@@ -178,7 +178,39 @@ główny</code>
     </div>
   </section>
 
-  <section class="band paper">
+  <section class="band paper" id="edges">
+    <div class="in">
+      <div class="intro">
+        <h2>Krawędź, którą czuć</h2>
+        <p>Delikatny kontur albo super ostry cień. Zadanie jest jedno: odciąć krawędź od tła, żeby jasny skraj zdjęcia czy panelu nie zlał się z białą stroną. Z daleka niewidoczne, z bliska trzyma kształt.</p>
+      </div>
+      <div class="edges">
+          <figure class="edge e-none">
+            <div class="shot"><img src="assets/edge-photo.jpg" alt="Zamarznięte jezioro pod ośnieżonymi szczytami" width="1200" height="900" loading="lazy"></div>
+            <div class="zoom" aria-hidden="true"><div class="shot"><img src="assets/edge-photo.jpg" alt="" width="1200" height="900" loading="lazy"></div></div>
+            <figcaption><b>Bez krawędzi</b><span>Jasny lód przy dolnej krawędzi zlewa się z tłem strony. Zdjęcie traci kształt.</span></figcaption>
+          </figure>
+          <figure class="edge e-line">
+            <div class="shot"><img src="assets/edge-photo.jpg" alt="Zamarznięte jezioro pod ośnieżonymi szczytami" width="1200" height="900" loading="lazy"></div>
+            <div class="zoom" aria-hidden="true"><div class="shot"><img src="assets/edge-photo.jpg" alt="" width="1200" height="900" loading="lazy"></div></div>
+            <figcaption><b>Delikatny kontur</b><span>Linia 1px od środka, w ciemnym kolorze palety, 16% krycia, i linia światła u góry. Widać kształt, nie widać ramki.</span></figcaption>
+            <code>box-shadow:
+  inset 0 0 0 1px rgb(ciemny / 0.16),
+  inset 0 1px 0 rgb(255 255 255 / 0.28);</code>
+          </figure>
+          <figure class="edge e-sharp">
+            <div class="shot"><img src="assets/edge-photo.jpg" alt="Zamarznięte jezioro pod ośnieżonymi szczytami" width="1200" height="900" loading="lazy"></div>
+            <div class="zoom" aria-hidden="true"><div class="shot"><img src="assets/edge-photo.jpg" alt="" width="1200" height="900" loading="lazy"></div></div>
+            <figcaption><b>Super ostry cień</b><span>Cień bez rozmycia, 1px w dół, i ledwo widoczny obrys. Krawędź odcina się jak kartka położona na papierze.</span></figcaption>
+            <code>box-shadow:
+  0 0 0 1px rgb(ciemny / 0.07),
+  0 1px 0 rgb(ciemny / 0.22);</code>
+          </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dom light">
     <div class="in">
       <div class="intro">
         <h2>Oddech</h2>
