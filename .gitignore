@@ -1,0 +1,10 @@
+# Do repozytorium trafia tylko sama strona: index.html, en/, es/, style.css, fonts/.
+# Źródła, specyfikacja i narzędzia zostają lokalnie.
+src/
+docs/
+build.mjs
+README.md
+.pnotes/
+node_modules/
+.DS_Store
+Thumbs.db

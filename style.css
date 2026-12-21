@@ -1,0 +1,302 @@
+/* Kroje: te same pliki, które serwuje www.novapoint.pl (next/font). Jost zmienny 100-900, Sansita 800. */
+@font-face { font-family: Jost; font-style: normal; font-weight: 100 900; font-display: swap; src: url(fonts/jost-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: Jost; font-style: normal; font-weight: 100 900; font-display: swap; src: url(fonts/jost-latin.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: Sansita; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/sansita-800-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: Sansita; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/sansita-800-latin.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+:root {
+  color-scheme: light dark;
+  /* Trzy kolory, z których liczy się cały styl. Przelicznik na dole zmienia je na żywo. */
+  /* Domyślnie paleta Fiolet i słońce. */
+  --dom: #cbb5f8;
+  --dark: #26124a;
+  --acc: #ffc928;
+  --deep: color-mix(in oklab, var(--dom), var(--dark) 45%);
+
+  /* Element 1: cień liter. Element 2: kontur. W em, więc rośnie z literami. */
+  --rim-l: 0 0.012em 0 rgb(255 255 255 / 0.35);
+  --drop-l: 0 0.05em 0.045em rgb(from var(--dark) r g b / 0.3), 0 0.08em 0.16em rgb(from var(--dark) r g b / 0.12);
+  --glow-l: 0 0.2em 0.5em rgb(from var(--deep) r g b / 0.12);
+  --rim-d: 0 0.012em 0 rgb(255 255 255 / 0.18);
+  --drop-d: 0 0.035em 0.03em rgb(0 0 0 / 0.55), 0 0.1em 0.18em rgb(0 0 0 / 0.4);
+  --glow-d: 0 0 0.45em rgb(from var(--dom) r g b / 0.22);
+  /* Element 3: cień podkreślający. */
+  --ell-l: rgb(from var(--dark) r g b / 0.2);
+  --ell-d: rgb(0 0 0 / 0.5);
+  /* Element 4: gradient tła, różnica kilku procent. Próg: nie mocniej niż tu.
+     1.4: plamy większe, a krycie odrobinę niższe, żeby gradient był czuty, nie widziany. */
+  --g-dom:
+    radial-gradient(85% 105% at 85% 0%, rgb(255 255 255 / 0.18), transparent 66%),
+    radial-gradient(105% 105% at 0% 100%, rgb(from var(--dark) r g b / 0.04), transparent 75%),
+    var(--dom);
+  --g-acc:
+    radial-gradient(85% 115% at 90% 0%, rgb(255 255 255 / 0.23), transparent 66%),
+    radial-gradient(105% 105% at 0% 100%, rgb(from var(--dark) r g b / 0.05), transparent 75%),
+    var(--acc);
+  --g-dark:
+    radial-gradient(95% 125% at 10% 0%, rgb(from var(--deep) r g b / 0.23), transparent 66%),
+    radial-gradient(105% 105% at 100% 100%, rgb(0 0 0 / 0.15), transparent 75%),
+    var(--dark);
+  --g-paper:
+    radial-gradient(72% 50% at 100% 0%, rgb(from var(--dom) r g b / 0.115), transparent 75%),
+    radial-gradient(95% 72% at 0% 100%, rgb(from var(--dom) r g b / 0.055), transparent 75%),
+    #fff;
+
+  /* Przestrzenie */
+  --section: clamp(4.5rem, 10vw, 9rem);
+  --gutter: clamp(1.1rem, 4vw, 4rem);
+  /* Pod tytułem sekcji (H1, H2) do treści, i pod H3 do treści. Wcześniej było za blisko. */
+  --after-title: clamp(2rem, 3.2vw, 3rem);
+  --after-h3: 1.25rem;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--g-paper); color: var(--dark); font: 380 17px/1.6 Jost, system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3 { margin: 0; font-family: Sansita, Georgia, serif; font-weight: 800; text-wrap: balance; }
+h1 { font-size: clamp(3.2rem, 10vw, 7.5rem); line-height: 0.93; letter-spacing: -0.025em; }
+h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); line-height: 1.02; letter-spacing: -0.02em; }
+h3 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.05; letter-spacing: -0.01em; }
+p { margin: 0; text-wrap: pretty; }
+code, pre { font: 500 0.88rem/1.55 ui-monospace, Consolas, monospace; }
+
+/* Pasy: jasny albo ciemny zestaw cieni. */
+.band { padding: var(--section) max(5vw, 16px); }
+.in { max-width: 1240px; margin-inline: auto; }
+.light, .paper { --rim: var(--rim-l); --drop: var(--drop-l); --glow: var(--glow-l); --ell: var(--ell-l); color: var(--dark); }
+.dark { --ink-acc: var(--dom); --rim: var(--rim-d); --drop: var(--drop-d); --glow: var(--glow-d); --ell: var(--ell-d); color: #fff; background: var(--g-dark); }
+.dom { background: var(--g-dom); }
+.acc { background: var(--g-acc); }
+.paper { background: var(--g-paper); }
+:root[data-theme=dark] body,
+:root[data-theme=dark] .paper { --ink-acc: var(--dom); --code: rgb(255 255 255 / 0.08); --edge: rgb(255 255 255 / 0.14); --rim: var(--rim-d); --drop: var(--drop-d); --glow: var(--glow-d); --ell: var(--ell-d); color: #f6f1ff; background: var(--g-dark); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) body,
+  :root:not([data-theme=light]) .paper { --ink-acc: var(--dom); --code: rgb(255 255 255 / 0.08); --edge: rgb(255 255 255 / 0.14); --rim: var(--rim-d); --drop: var(--drop-d); --glow: var(--glow-d); --ell: var(--ell-d); color: #f6f1ff; background: var(--g-dark); }
+}
+
+/* Herman design: tytuł z czterema warstwami. */
+h1, h2 { position: relative; isolation: isolate; width: fit-content; text-shadow: var(--rim), var(--drop), var(--glow); }
+h3 { text-shadow: var(--drop); }
+h1::after, h2::after {
+  content: ""; position: absolute; z-index: -1; inset: auto 8% -0.16em; height: 0.16em; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--ell), transparent); filter: blur(0.06em); pointer-events: none;
+}
+
+/* Hero z przykładem, w którym warstwy da się wyłączać. */
+.hero .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.lead { margin-top: var(--after-title); max-width: 30rem; font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.42; font-weight: 300; text-shadow: 0 0.06em 0.08em rgb(from var(--dark) r g b / 0.14); }
+.hint { margin: 2rem 0 0.7rem; font-weight: 700; }
+.toggles { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+button {
+  min-height: 44px; padding: 0.55rem 1.1rem; border: 2px solid var(--dark); border-radius: 6px;
+  background: transparent; color: var(--dark); font: 700 1rem/1.2 Jost, system-ui, sans-serif; cursor: pointer;
+}
+button[aria-pressed=true] { background: var(--dark); color: #fff; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+.spec { display: grid; place-items: center; min-height: clamp(20rem, 38vw, 30rem); padding: clamp(1.5rem, 4vw, 3.5rem); border-radius: 10px; background: var(--g-acc); color: var(--dark); box-shadow: 0 1.5rem 3.5rem -1.5rem rgb(from var(--dark) r g b / 0.45); }
+.spec p { font: 800 clamp(2.8rem, 6.6vw, 5.6rem)/0.98 Sansita, Georgia, serif; letter-spacing: -0.02em; position: relative; isolation: isolate; width: fit-content; text-wrap: balance; text-shadow: var(--rim), var(--drop), var(--glow); }
+.spec p::after { content: ""; position: absolute; z-index: -1; inset: auto 8% -0.16em; height: 0.16em; border-radius: 50%; background: radial-gradient(closest-side, var(--ell), transparent); filter: blur(0.06em); }
+.spec.no-drop { --drop: 0 0 transparent; --glow: 0 0 transparent; }
+.spec.no-rim { --rim: 0 0 transparent; }
+.spec.no-ell p::after { display: none; }
+.spec.no-grad { background: var(--acc); }
+
+/* Cztery elementy */
+.intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--after-title) 3rem; align-items: end; margin-bottom: clamp(3.5rem, 7vw, 6rem); }
+/* Wstęp obok tytułu sekcji: jak .lead (Jost 300, większy, z mikrocieniem) */
+.intro p { max-width: 34rem; font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.42; font-weight: 300; text-shadow: 0 0.06em 0.08em rgb(from var(--dark) r g b / 0.14); }
+.four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(4rem, 7vw, 6.5rem) clamp(1.5rem, 3.5vw, 3rem); }
+.el { display: grid; gap: 1.5rem; align-content: start; }
+.el h3 { margin-top: clamp(0.6rem, 1.4vw, 1.2rem); }   /* przykład → tytuł: jak zdjęcie → tekst w karcie */
+.el code { margin-top: 0.5rem; }
+.demo { display: grid; place-items: center; min-height: 11rem; border-radius: 10px; background: var(--g-dom); color: var(--dark); font: 800 clamp(2.4rem, 5vw, 3.6rem)/1 Sansita, Georgia, serif; overflow: hidden; }
+.demo span { position: relative; isolation: isolate; }
+.d-drop span { text-shadow: 0 0.05em 0.045em rgb(from var(--dark) r g b / 0.55), 0 0.08em 0.16em rgb(from var(--dark) r g b / 0.25); }
+.d-rim { background: var(--dark); color: var(--dom); }
+.d-rim span { text-shadow: 0 0.03em 0 rgb(255 255 255 / 0.55); }
+.d-ell span::after { content: ""; position: absolute; z-index: -1; inset: auto 8% -0.2em; height: 0.2em; border-radius: 50%; background: radial-gradient(closest-side, rgb(from var(--dark) r g b / 0.45), transparent); filter: blur(0.06em); }
+.d-grad { grid-template-columns: 1fr 1fr; place-items: stretch; background: none; }
+.d-grad div { display: grid; place-items: end start; padding: 0.8rem; font: 600 0.95rem/1.3 Jost, system-ui, sans-serif; }
+.d-grad div:first-child { background: var(--dom); }
+.d-grad div:last-child { background: radial-gradient(80% 90% at 80% 10%, rgb(255 255 255 / 0.55), transparent 65%), var(--dom); }
+.note { font-size: 0.95rem; opacity: 0.85; }
+.el code { display: block; padding: 0.7rem 0.9rem; border-radius: 6px; background: var(--code, rgb(from var(--dark) r g b / 0.07)); white-space: pre-wrap; overflow-wrap: anywhere; }
+.d-rim { box-shadow: inset 0 0 0 1px var(--edge, transparent); }
+
+/* Typografia */
+.type { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2rem 4rem; }
+.scale { display: grid; gap: 1.6rem; }
+.row { display: grid; gap: 0.3rem; padding-bottom: 1.4rem; border-bottom: 2px solid rgb(from var(--dark) r g b / 0.15); }
+.row small { font: 600 0.9rem/1.3 Jost, system-ui, sans-serif; }
+.text-link { display: inline-block; padding-block: 0.5rem; font-weight: 600; color: inherit; text-decoration: none; }
+.text-link .last { text-decoration: underline 2px rgb(from var(--deep) r g b / 0.85); text-underline-offset: 0.32em; transition: text-decoration-color 0.3s; }
+.text-link::after { content: "→"; display: inline-block; margin-left: 0.4em; font-weight: 400; color: var(--ink-acc, var(--deep)); transition: translate 0.3s; }
+.text-link:hover .last { text-decoration-color: var(--deep); }
+.text-link:hover::after { translate: 0.25em 0; }
+.pair { display: grid; gap: 1.2rem; align-content: start; }
+.pair h2 { margin-bottom: calc(var(--after-title) - 1.2rem); }
+.pair p { max-width: 30rem; }
+
+/* Przelicznik */
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem 4rem; }
+.pickers { display: grid; gap: 1rem; margin-top: 1.8rem; }
+.pick { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; gap: 1rem; align-items: center; }
+.pick input { width: 3.4rem; height: 3.4rem; padding: 0; border: 2px solid rgb(255 255 255 / 0.4); border-radius: 8px; background: none; cursor: pointer; }
+.pick label { font-weight: 700; }
+.pick label span { display: block; font-weight: 400; font-size: 0.92rem; opacity: 0.8; }
+.pick output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.presets { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.6rem; }
+.dark button { border-color: rgb(255 255 255 / 0.6); color: #fff; }
+.calc pre { margin: 0; padding: 1.2rem; max-height: 30rem; overflow: auto; border-radius: 10px; background: rgb(0 0 0 / 0.3); color: #f6f1ff; }
+.copy { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.8rem; }
+.ok { color: #9be7b0; }
+.bad { color: #ffb4a8; }
+
+/* Zasady */
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; }
+.rules ul { margin: var(--after-title) 0 0; padding-left: 1.2rem; display: grid; gap: 0.8rem; }
+.rules li { padding-left: 0.3rem; }
+footer { padding: 2.5rem max(5vw, 16px); }
+footer p { max-width: 1240px; margin-inline: auto; font-weight: 600; }
+
+/* Palety w hero */
+.palettes { margin-top: 0; }
+.sw { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 2.35rem; border-radius: 2px; vertical-align: -0.04em;
+  background: var(--a); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5), 0.85rem 0 var(--b), 0.85rem 0 0 1px rgb(255 255 255 / 0.5), 1.7rem 0 var(--c), 1.7rem 0 0 1px rgb(255 255 255 / 0.5); }
+
+/* Przełącznik języka */
+.hero { position: relative; }
+.langs { position: absolute; top: clamp(1rem, 2.4vw, 1.8rem); right: max(5vw, 16px); display: flex; gap: 0.2rem; font-weight: 600; }
+.langs a { display: inline-block; padding: 0.5rem 0.55rem; color: inherit; text-decoration: none; opacity: 0.7; }
+.langs a:hover { opacity: 1; }
+.langs a[aria-current] { opacity: 1; text-decoration: underline 2px rgb(from var(--deep) r g b / 0.85); text-underline-offset: 0.32em; }
+.langs a:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; border-radius: 3px; }
+
+/* Wspólne: metka, przycisk, przycięcie tekstu do wysokości liter */
+.meta { font-weight: 600; color: var(--ink-acc, var(--deep)); text-shadow: 0 0.06em 0.08em rgb(from var(--deep) r g b / 0.18); }
+.trim { text-box: trim-both cap alphabetic; }
+.nowrap { white-space: nowrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.7rem 1.6rem;
+  border: 1px solid color-mix(in oklab, var(--acc), var(--dark) 14%); border-radius: 6px; color: var(--dark);
+  background: radial-gradient(80% 120% at 85% 100%, rgb(255 255 255 / 0.32), transparent 60%), radial-gradient(90% 100% at 15% 0%, rgb(from var(--dark) r g b / 0.05), transparent 70%), var(--acc);
+  font: 700 1.0625rem/1.2 Jost, system-ui, sans-serif; text-decoration: none; cursor: pointer;
+  box-shadow: inset -1px -1px 0 rgb(255 255 255 / 0.5), 1px 1px 0 rgb(from var(--dark) r g b / 0.06), 0.25rem 0.35rem 0.9rem -0.3rem rgb(from var(--dark) r g b / 0.26);
+  transition: translate 0.15s, box-shadow 0.15s;
+}
+.btn:hover { translate: 1px 1px; box-shadow: inset -1px -1px 0 rgb(255 255 255 / 0.5), 0.15rem 0.2rem 0.6rem -0.3rem rgb(from var(--dark) r g b / 0.24); }
+.btn:active { translate: 2px 2px; box-shadow: inset -1px -1px 0 rgb(255 255 255 / 0.35); }
+.btn:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+
+/* Typografia w praktyce */
+.practice { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(4rem, 7vw, 7rem) clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.cap { margin-bottom: 1.6rem; font: 600 0.9rem/1.3 Jost, system-ui, sans-serif; opacity: 0.7; }
+.weights { display: grid; gap: 1.4rem; }
+.w { display: grid; gap: 0.35rem; padding-bottom: 1.4rem; border-bottom: 1px solid rgb(from var(--deep) r g b / 0.22); }
+.w b { font-size: clamp(1.45rem, 2.3vw, 1.9rem); line-height: 1.15; }
+.w small { font: 600 0.88rem/1.3 Jost, system-ui, sans-serif; opacity: 0.72; }
+.w-sans b { font: 800 clamp(1.8rem, 3vw, 2.4rem)/1.05 Sansita, Georgia, serif; letter-spacing: -0.01em; text-shadow: var(--drop); }
+.w-300 b { font-weight: 300; text-shadow: 0 0.06em 0.08em rgb(from var(--dark) r g b / 0.14); }
+.w-380 b { font-weight: 380; }
+.w-600 b { font-weight: 600; }
+.w-btn { justify-items: start; gap: 0.9rem; border-bottom: 0; }
+
+.ex-card { display: grid; max-width: 27rem; }
+.frame {
+  position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden;
+  background:
+    radial-gradient(45% 38% at 72% 28%, rgb(255 255 255 / 0.55), transparent 70%),
+    radial-gradient(120% 65% at 25% 112%, rgb(from var(--dark) r g b / 0.42), transparent 70%),
+    radial-gradient(90% 60% at 95% 118%, rgb(from var(--deep) r g b / 0.5), transparent 72%),
+    var(--dom);
+  box-shadow: 0 1px 2px rgb(from var(--dark) r g b / 0.1), 0 0.5rem 1rem -0.6rem rgb(from var(--dark) r g b / 0.28);
+}
+.frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(from var(--dark) r g b / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.28); }
+.ex-card .text-link { justify-self: start; padding-block: 0; }
+
+.wide-col { grid-column: 1 / -1; }
+.ex-article { display: grid; max-width: 38rem; }
+.ex-article .art-title { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.04; letter-spacing: -0.02em; }
+.ex-article a { color: inherit; text-decoration: underline 1px rgb(from var(--deep) r g b / 0.6); text-underline-offset: 0.22em; }
+.ext::after {
+  content: ""; display: inline-block; width: 0.62em; height: 0.62em; margin-left: 0.22em; vertical-align: 0.06em; background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2h6v6M10 2 2 10'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.side { display: grid; gap: 1rem; align-content: start; }
+.side ul { margin: calc(var(--after-h3) - 1rem) 0 0; padding-left: 1.2rem; display: grid; gap: 0.8rem; }
+
+/* Odstępy jako osobne elementy: po włączeniu widać je jako pasy z wartością */
+.sp { display: block; height: var(--h); position: relative; }
+.show-space .sp { background: rgb(from var(--deep) r g b / 0.13); box-shadow: inset 0 1px 0 rgb(from var(--deep) r g b / 0.55), inset 0 -1px 0 rgb(from var(--deep) r g b / 0.55); }
+.show-space .sp::after { content: attr(data-v); position: absolute; right: 0.4rem; top: 50%; translate: 0 -50%; font: 600 0.75rem/1 Jost, system-ui, sans-serif; color: var(--ink-acc, var(--deep)); }
+.show-space .trim { outline: 1px dashed rgb(from var(--deep) r g b / 0.5); }
+
+/* Formularz: biały panel na jednym szerokim, jasnym cieniu.
+   Panel: plamy u góry z prawej i na dole z lewej. Pole: inaczej, podświetlenie z dolnego prawego rogu,
+   w każdym polu trochę gdzie indziej (--hx), żeby kolumna pól nie wyglądała jak odbita pieczątką. */
+.form-band .in { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2.5rem clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.form-band ul { margin: 1.8rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.8rem; max-width: 30rem; }
+.panel {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.2rem; padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 14px; color: var(--dark);
+  background:
+    radial-gradient(60% 50% at 100% 0%, rgb(from var(--dom) r g b / 0.1), transparent 70%),
+    radial-gradient(70% 60% at 0% 100%, rgb(from var(--dom) r g b / 0.05), transparent 70%),
+    #fff;
+  box-shadow: 0 1px 1px rgb(from var(--dark) r g b / 0.03), 0 1.5rem 3.5rem -2rem rgb(from var(--dark) r g b / 0.16);
+}
+.field { display: grid; gap: 0.55rem; align-content: start; }
+.field.wide, .panel .actions { grid-column: 1 / -1; }
+.field label { font-weight: 600; font-size: 0.95rem; }
+.field :is(input, select, textarea) {
+  --pale: color-mix(in oklab, var(--dom) 22%, #fff);
+  --glow: radial-gradient(75% 130% at var(--hx, 92%) 100%, rgb(255 255 255 / 0.85), transparent 65%);
+  width: 100%; min-height: 3.25rem; padding: 0.7rem 0.9rem; margin: 0;
+  border: 1px solid #d9d9df; border-radius: 9px; color: var(--dark);
+  background: var(--glow), var(--pale);
+  box-shadow: none; font: 500 1.0625rem/1.4 Jost, system-ui, sans-serif;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.field textarea { min-height: 8.5rem; resize: vertical; }
+.field select { appearance: none; padding-right: 2.6rem; cursor: pointer; }
+.field .select { position: relative; }
+.field .select::after {
+  content: ""; position: absolute; right: 0.95rem; top: 50%; width: 0.8rem; height: 0.8rem; translate: 0 -50%; pointer-events: none; background: var(--dark);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.field :is(input, select, textarea):focus {
+  --glow: radial-gradient(75% 130% at var(--hx, 92%) 100%, #fff, transparent 70%);
+  --pale: color-mix(in oklab, var(--dom) 8%, #fff);
+  border-color: #b4b4bd; box-shadow: 0 0 0 3px rgb(from var(--deep) r g b / 0.09);
+}
+.field :is(input, select, textarea):focus-visible { outline: none; }
+.panel .btn { border-radius: 9px; }
+.panel .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.panel .actions small { font-size: 0.9rem; opacity: 0.75; }
+
+/* Przestrzenie */
+.tokens { display: grid; gap: 1.3rem; }
+.tok { display: grid; grid-template-columns: minmax(0, 17rem) 10rem auto; gap: 0.4rem 1.5rem; align-items: center; justify-content: start; }
+.tok b { display: block; font-weight: 600; }
+.tok code { font-size: 0.8rem; opacity: 0.75; }
+.bar { height: 0.75rem; width: var(--v); max-width: 100%; border-radius: 3px; background: radial-gradient(100% 220% at 100% 0%, rgb(255 255 255 / 0.16), transparent 70%), var(--dark); box-shadow: 0 0.2rem 0.5rem -0.25rem rgb(from var(--dark) r g b / 0.4); }
+.tok output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.space-note { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 4vw, 4rem); }
+.space-note p { max-width: 24rem; }
+
+@media (max-width: 820px) {
+  .hero .in, .intro, .four, .type, .calc, .rules, .practice, .space-note, .form-band .in, .panel { grid-template-columns: minmax(0, 1fr); }
+  .tok { grid-template-columns: minmax(0, 1fr) auto; }
+  .tok .bar { grid-column: 1 / -1; grid-row: 2; }
+}
+/* Przyciski na papierze w trybie ciemnym */
+:root[data-theme=dark] .paper button { border-color: rgb(255 255 255 / 0.6); color: #fff; }
+:root[data-theme=dark] .paper button[aria-pressed=true] { background: #fff; color: var(--dark); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .paper button { border-color: rgb(255 255 255 / 0.6); color: #fff; }
+  :root:not([data-theme=light]) .paper button[aria-pressed=true] { background: #fff; color: var(--dark); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

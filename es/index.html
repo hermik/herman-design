@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herman design</title>
+<meta name="description" content="Herman design: un estilo basado en la sencillez y el juego tipográfico. Títulos pesados con cuatro capas sutiles, texto ligero, espacios generosos y degradados solo radiales. Con un conversor a los colores de tu marca.">
+
+<link rel="preload" href="../fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/sansita-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=d25ad47b">
+</head>
+<body>
+
+<header class="band hero dom light">
+  <nav class="langs" aria-label="Idioma"><a href="../index.html" hreflang="pl" lang="pl">PL</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es" aria-current="page">ES</a></nav>
+  <div class="in">
+    <div>
+      <h1>Herman design</h1>
+      <p class="lead">Diseño. Sencillez, juego tipográfico, arte y sombras suaves, apenas perceptibles. Cuatro capas, siempre juntas: sombra de letra, contorno, sombra inferior y degradado de fondo.</p>
+      <p class="hint">Desactiva una capa para ver qué aporta:</p>
+      <div class="toggles">
+        <button type="button" data-layer="drop" aria-pressed="true">Sombra de letra</button>
+        <button type="button" data-layer="rim" aria-pressed="true">Contorno</button>
+        <button type="button" data-layer="ell" aria-pressed="true">Sombra inferior</button>
+        <button type="button" data-layer="grad" aria-pressed="true">Degradado de fondo</button>
+      </div>
+      <p class="hint">Paleta de colores:</p>
+      <div class="toggles palettes">
+        <button type="button" data-preset="lilac" aria-pressed="true"><span class="sw" style="--a:#cbb5f8;--b:#26124a;--c:#ffc928" aria-hidden="true"></span>Lila y sol</button>
+        <button type="button" data-preset="sea" aria-pressed="false"><span class="sw" style="--a:#a9dfd6;--b:#0c2c33;--c:#ff6a48" aria-hidden="true"></span>Mar</button>
+        <button type="button" data-preset="nova" aria-pressed="false"><span class="sw" style="--a:#cdd6ff;--b:#0b1020;--c:#d4ff3f" aria-hidden="true"></span>Marino y lima</button>
+      </div>
+    </div>
+    <div class="spec light" id="spec"><p>Un título con peso.</p></div>
+  </div>
+</header>
+
+<main>
+  <section class="band paper">
+    <div class="in">
+      <div class="intro">
+        <h2>Cuatro elementos, siempre juntos</h2>
+        <p>Cada uno por separado es casi invisible. Juntos hacen que el título descanse en la página como impreso en papel grueso. Todos los valores están en em, así que las proporciones son las mismas en un móvil y en una valla publicitaria.</p>
+      </div>
+      <div class="four">
+        <article class="el">
+          <div class="demo d-drop"><span>Sombra</span></div>
+          <h3>Sombra de letra</h3>
+          <p>Pequeña, difuminada, desplazada 0,05 em hacia abajo. Siempre en el color oscuro de la paleta, nunca gris ni negra sobre fondo claro. Reforzada en el ejemplo para que se vea.</p>
+          <code>0 0.05em 0.045em rgb(oscuro / 0.3),
+0 0.08em 0.16em rgb(oscuro / 0.12)</code>
+        </article>
+        <article class="el">
+          <div class="demo d-rim"><span>Contorno</span></div>
+          <h3>Contorno que sube el contraste</h3>
+          <p>Una línea de luz en el borde superior de cada letra, 0,012 em. Separa la letra del fondo y aumenta el contraste percibido sin una fuente más gruesa.</p>
+          <code>0 0.012em 0 rgb(255 255 255 / 0.35)  /* fondo claro */
+0 0.012em 0 rgb(255 255 255 / 0.18)  /* fondo oscuro */</code>
+        </article>
+        <article class="el">
+          <div class="demo d-ell"><span>Subrayado</span></div>
+          <h3>Sombra inferior</h3>
+          <p>Una elipse difuminada bajo todo el título, un 8% más estrecha por cada lado. El título parece flotar ligeramente sobre la página.</p>
+          <code>h1::after { inset: auto 8% -0.16em; height: 0.16em;
+  border-radius: 50%; filter: blur(0.06em);
+  background: radial-gradient(closest-side,
+    rgb(oscuro / 0.2), transparent); }</code>
+        </article>
+        <article class="el">
+          <div class="demo d-grad"><div>Plano: nunca</div><div>Radial: siempre</div></div>
+          <h3>Degradado de fondo, siempre</h3>
+          <p>Ningún fondo es plano ni lineal. Solo degradados radiales: el color base, una gran mancha clara arriba y otra algo más oscura abajo. Este es el umbral: el fondo debe sentirse vivo, pero nadie debería llamarlo degradado. Reforzado en el ejemplo.</p>
+          <code>radial-gradient(85% 105% at 85% 0%, rgb(255 255 255 / 0.18), transparent 66%),
+radial-gradient(105% 105% at 0% 100%, rgb(oscuro / 0.04), transparent 75%),
+principal</code>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band acc light">
+    <div class="in type">
+      <div class="pair">
+        <h2>Tipografía con carácter</h2>
+        <p>Títulos: Sansita, peso 800, interletraje ajustado. Texto: Jost, ligero y geométrico, como contrapunto a los títulos pesados. Ambas con acentos y eñe.</p>
+        <p class="note">Un solo peso en los títulos. La jerarquía la marca el tamaño, no un cambio de fuente.</p>
+      </div>
+      <div class="scale">
+        <div class="row"><h1>Murciélago</h1><small>H1 · clamp(2.9rem, 8.2vw, 7.6rem) · interlineado 0.93 · −0.025em</small></div>
+        <div class="row"><h2>Veloz y feliz</h2><small>H2 · clamp(2.2rem, 5vw, 4.4rem) · −0.02em</small></div>
+        <div class="row"><h3>Comía cardillo y kiwi</h3><small>H3 · clamp(1.5rem, 2.2vw, 2.1rem) · solo sombra de letra</small></div>
+        <div class="row"><a class="text-link" href="#calc">Adáptalo a tu <span class="last">marca</span></a><small>Enlace · solo la última palabra subrayada · pequeña flecha a la derecha</small></div>
+        <div class="row"><p>Texto principal en Jost 17 px, interlineado 1,6, hasta 70 caracteres por línea. El título impresiona, el texto cumple su función.</p><small>Jost 380 en el texto · 300 en las entradillas, con microsombra · 600 en los destacados</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper" id="practice">
+    <div class="in">
+      <div class="intro">
+        <h2>Tipografía en la práctica</h2>
+        <div class="side">
+          <p>Pesos, una tarjeta y un fragmento de artículo tal como se ven en un proyecto. Los espacios se recortan a la altura de las letras, así que lo que dice el CSS coincide con lo que ve el ojo.</p>
+          <div><button type="button" id="spaces" aria-pressed="false" aria-controls="practice">Mostrar espacios</button></div>
+        </div>
+      </div>
+
+      <div class="practice">
+        <div>
+          <p class="cap">Pesos</p>
+          <div class="weights">
+            <div class="w w-sans"><b>El veloz murciélago hindú</b><small>Sansita 800 · títulos, el único peso</small></div>
+            <div class="w w-300"><b>El veloz murciélago hindú</b><small>Jost 300 · entradillas junto a los títulos, con microsombra</small></div>
+            <div class="w w-380"><b>El veloz murciélago hindú</b><small>Jost 380 · texto, algo más grueso que 300 porque en Windows el texto fino se desvanece</small></div>
+            <div class="w w-600"><b class="meta">El veloz murciélago hindú</b><small>Jost 600 · metadatos y enlaces, en el color de acento</small></div>
+            <div class="w w-btn"><a class="btn" href="#calc">Botón de ejemplo</a><small>Jost 700 · botón: acento, texto oscuro, luz en la esquina inferior derecha</small></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="cap">Tarjeta: foto, título, metadatos, descripción, enlace</p>
+          <article class="ex-card">
+            <div class="frame" role="img" aria-label="Espacio para una foto"></div>
+            <i class="sp" style="--h: 2.6rem" data-v="2,6rem" aria-hidden="true"></i>
+            <h3 class="trim">Título de la tarjeta</h3>
+            <i class="sp" style="--h: 1.85rem" data-v="1,85rem" aria-hidden="true"></i>
+            <p class="meta trim">Metadatos · texto normal en el color de acento</p>
+            <i class="sp" style="--h: 1.85rem" data-v="1,85rem" aria-hidden="true"></i>
+            <p class="trim">Una descripción de dos o tres líneas. Título, metadatos y descripción comparten el mismo espacio, medido de letra a letra.</p>
+            <i class="sp" style="--h: 1.85rem" data-v="1,85rem" aria-hidden="true"></i>
+            <a class="text-link trim" href="#calc">Un enlace con la última <span class="last">palabra</span> subrayada</a>
+          </article>
+        </div>
+
+        <div class="wide-col">
+          <p class="cap">Artículo: texto a la izquierda, aire alrededor de los subtítulos</p>
+          <article class="ex-article">
+            <h2 class="art-title trim">Título de artículo, un paso por debajo del título de página</h2>
+            <i class="sp" style="--h: 3.5rem" data-v="3,5rem" aria-hidden="true"></i>
+            <p class="trim">El título de un artículo suele ser una frase larga, así que es más pequeño. Debajo, 3,5rem antes de que empiece el texto.</p>
+            <i class="sp" style="--h: 1.5rem" data-v="1,5rem" aria-hidden="true"></i>
+            <p class="trim">Entre párrafos, un espacio menor: 1,5rem. El texto va alineado a la izquierda, nunca justificado.</p>
+            <i class="sp" style="--h: 4.55rem" data-v="4,55rem = 1,3 × 3,5rem" aria-hidden="true"></i>
+            <h3 class="trim">Un subtítulo con la palabra <span class="nowrap">e-mail</span></h3>
+            <i class="sp" style="--h: 3.5rem" data-v="3,5rem" aria-hidden="true"></i>
+            <p class="trim">Encima de un subtítulo 4,55rem, debajo 3,5rem: 1,3 veces más arriba que abajo. Una palabra con guion no se parte en dos líneas.</p>
+            <i class="sp" style="--h: 1.5rem" data-v="1,5rem" aria-hidden="true"></i>
+            <p class="trim">Los enlaces externos, como <a class="ext" href="https://fonts.google.com/specimen/Jost">Jost</a> y <a class="ext" href="https://fonts.google.com/specimen/Sansita">Sansita</a>, llevan una pequeña flecha. Los internos, no.</p>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band dom light form-band">
+    <div class="in">
+      <div>
+        <h2>Formulario</h2>
+        <p class="lead">Suave y claro. Un panel blanco sobre una sola sombra amplia y clara; campos sin sombras interiores.</p>
+        <ul>
+          <li>Panel: manchas del color principal arriba a la derecha y abajo a la izquierda.</li>
+          <li>Campo: distinto del panel, un sutil brillo radial desde la esquina inferior derecha, en un punto algo distinto en cada campo.</li>
+          <li>Borde gris neutro, 1px, radio de 9px. Al enfocar, fondo más claro y un halo suave de 3px.</li>
+          <li>Etiqueta encima del campo, siempre visible. Nada de campos descritos solo con texto gris dentro.</li>
+        </ul>
+      </div>
+      <form class="panel" id="demo-form">
+        <div class="field"><label for="f-name">Campo de texto</label><input id="f-name" name="name" autocomplete="name" style="--hx: 88%"></div>
+        <div class="field"><label for="f-email">Campo de correo</label><input id="f-email" name="email" type="email" autocomplete="email" style="--hx: 96%"></div>
+        <div class="field"><label for="f-date">Lista desplegable</label>
+          <div class="select"><select id="f-date" name="date" style="--hx: 83%"><option>Primera opción</option><option>Segunda opción</option><option>Tercera opción</option></select></div></div>
+        <div class="field"><label for="f-people">Campo numérico</label><input id="f-people" name="people" type="number" min="1" value="2" style="--hx: 93%"></div>
+        <div class="field wide"><label for="f-msg">Campo de varias líneas</label><textarea id="f-msg" name="message" style="--hx: 86%"></textarea></div>
+        <div class="actions"><button class="btn" type="submit" id="f-send">Botón de ejemplo</button><small>Ejemplo: este formulario no envía nada.</small></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="in">
+      <div class="intro">
+        <h2>Aire</h2>
+        <p>Espacios generosos en todas partes. Si algo se ve apretado, primero añade espacio y solo después piensa en otros cambios. Las barras muestran los espacios a escala; los números de la derecha, cuántos píxeles son en esta pantalla.</p>
+      </div>
+      <div class="tokens">
+        <div class="tok"><div><b>Franja de sección, arriba y abajo</b><code>--section: clamp(4.5rem, 10vw, 9rem)</code></div><div class="bar" style="--v: clamp(4.5rem, 10vw, 9rem)"></div><output></output></div>
+        <div class="tok"><div><b>Entre tarjetas</b><code>clamp(4.5rem, 8vw, 8rem)</code></div><div class="bar" style="--v: clamp(4.5rem, 8vw, 8rem)"></div><output></output></div>
+        <div class="tok"><div><b>Bajo un título de sección</b><code>--after-title: clamp(2rem, 3.2vw, 3rem)</code></div><div class="bar" style="--v: clamp(2rem, 3.2vw, 3rem)"></div><output></output></div>
+        <div class="tok"><div><b>Encima de un subtítulo</b><code>4.55rem</code></div><div class="bar" style="--v: 4.55rem"></div><output></output></div>
+        <div class="tok"><div><b>Debajo de un subtítulo</b><code>3.5rem</code></div><div class="bar" style="--v: 3.5rem"></div><output></output></div>
+        <div class="tok"><div><b>Margen lateral</b><code>--gutter: clamp(1.1rem, 4vw, 4rem)</code></div><div class="bar" style="--v: clamp(1.1rem, 4vw, 4rem)"></div><output></output></div>
+        <div class="tok"><div><b>Foto → texto de la tarjeta</b><code>clamp(1.8rem, 2.6vw, 2.6rem)</code></div><div class="bar" style="--v: clamp(1.8rem, 2.6vw, 2.6rem)"></div><output></output></div>
+        <div class="tok"><div><b>Título, metadatos, descripción en la tarjeta</b><code>1.85rem</code></div><div class="bar" style="--v: 1.85rem"></div><output></output></div>
+        <div class="tok"><div><b>Entre párrafos</b><code>1.5rem</code></div><div class="bar" style="--v: 1.5rem"></div><output></output></div>
+      </div>
+      <div class="space-note">
+        <p><strong>Los espacios grandes crecen con la pantalla.</strong> Franjas, tarjetas y márgenes usan <code>clamp()</code>: en el móvil respiran menos, pero nunca quedan apretados.</p>
+        <p><strong>Los espacios pequeños son fijos.</strong> El ritmo del texto (párrafos, subtítulos, tarjeta) es el mismo en cualquier pantalla, en rem.</p>
+        <p><strong>Medimos de letra a letra.</strong> Sin recorte, el interlineado añade un margen invisible y los espacios iguales se ven desiguales.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark" id="calc">
+    <div class="in calc">
+      <div>
+        <h2>Adáptalo a tu marca</h2>
+        <p class="lead">Herman design no tiene colores propios. Toma tres del lugar o de la marca y calcula a partir de ellos las sombras y los degradados. Cambia los colores y toda esta página se recalcula.</p>
+        <div class="pickers">
+          <div class="pick">
+            <input type="color" id="c-dom" value="#cbb5f8">
+            <label for="c-dom">Principal<span>superficies, el color del cliente</span></label>
+            <output id="k-dom" for="c-dom c-dark"></output>
+          </div>
+          <div class="pick">
+            <input type="color" id="c-dark" value="#26124a">
+            <label for="c-dark">Oscuro<span>texto, sombras, franjas oscuras</span></label>
+            <output id="k-dark"></output>
+          </div>
+          <div class="pick">
+            <input type="color" id="c-acc" value="#ffc928">
+            <label for="c-acc">Acento<span>botones, una franja fuerte</span></label>
+            <output id="k-acc" for="c-acc c-dark"></output>
+          </div>
+        </div>
+        <div class="presets">
+          <button type="button" data-preset="lilac" aria-pressed="true">Lila y sol</button>
+          <button type="button" data-preset="sea" aria-pressed="false">Mar</button>
+          <button type="button" data-preset="nova" aria-pressed="false">Marino y lima</button>
+        </div>
+        <p class="note" style="margin-top:0.8rem">Tres paletas de ejemplo, Lila y sol por defecto. Junto a cada color: el contraste del texto oscuro, se exige al menos 4,5:1.</p>
+      </div>
+      <div>
+        <div class="copy"><strong>Variables CSS listas</strong><button type="button" id="copy">Copiar</button></div>
+        <pre id="out"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="in rules">
+      <div>
+        <h2>Siempre</h2>
+        <ul>
+          <li>Las cuatro capas juntas, en cada título grande.</li>
+          <li>Colores del lugar o de la marca: uno principal, uno oscuro para el contraste, un acento fuerte.</li>
+          <li>Sombras en los colores de la paleta y en em.</li>
+          <li>Sobre fondo oscuro, el segundo juego: sombra más profunda y un halo en el color principal.</li>
+          <li>Fotos recortadas al detalle, el exceso de cielo fundido con el fondo mediante una máscara.</li>
+          <li>Movimiento en CSS, guiado por el desplazamiento, desactivado si el sistema pide reducir el movimiento.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Nunca</h2>
+        <ul>
+          <li>Sombras grises o negras sobre fondo claro.</li>
+          <li>Sombras en píxeles: en el móvil quedan demasiado gruesas.</li>
+          <li>Un fondo plano. Un degradado lineal. Ni un degradado que se vea a simple vista.</li>
+          <li>Contraste de texto inferior a 4,5:1, ni siquiera por efecto.</li>
+          <li>Un segundo peso o una segunda fuente en los títulos.</li>
+          <li>Una palabra de color en medio de un título.</li>
+          <li>Una raya bajo todo el enlace. Solo se subraya la última palabra.</li>
+          <li>Píldoras, insignias y etiquetas redondeadas. Los metadatos bajo el título son texto normal en el color de acento con microsombra.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="dom light">
+  <p>Herman design 1.4 · diciembre de 2026</p>
+</footer>
+
+<script>
+{
+  const T = {"dec":",","copy":"Copiar","copied":"Copiado","manual":"Selecciona y copia a mano","c1":"título sobre fondo claro: contorno, sombra de letra, halo","c2":"título sobre fondo oscuro","c3":"degradados de fondo: solo radiales, manchas grandes, apenas visibles","c4":"sombra inferior","c5":"títulos centrados tras width: fit-content","c6":"aire","send":"Botón de ejemplo","sent":"Solo es un ejemplo"};
+  const $ = (id) => document.getElementById(id);
+  const root = document.documentElement;
+  const ids = ["c-dom", "c-dark", "c-acc"];
+  const presets = {
+    lilac: ["#cbb5f8", "#26124a", "#ffc928"],
+    nova: ["#cdd6ff", "#0b1020", "#d4ff3f"],
+    sea: ["#a9dfd6", "#0c2c33", "#ff6a48"],
+  };
+
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const lum = (h) => {
+    const c = hex(h).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a, b) => {
+    const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+    return (x + 0.05) / (y + 0.05);
+  };
+  const mix = (a, b, t) => "#" + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  const rgb = (h) => hex(h).join(" ");
+  const num = (r) => r.toFixed(1).replace(".", T.dec) + ":1";
+
+  const show = (el, r) => {
+    el.textContent = num(r);
+    el.className = r >= 4.5 ? "ok" : "bad";
+  };
+
+  function apply() {
+    const [dom, dark, acc] = ids.map((i) => $(i).value);
+    root.style.setProperty("--dom", dom);
+    root.style.setProperty("--dark", dark);
+    root.style.setProperty("--acc", acc);
+    show($("k-dom"), ratio(dark, dom));
+    show($("k-acc"), ratio(dark, acc));
+    show($("k-dark"), ratio("#ffffff", dark));
+    const deep = mix(dom, dark, 0.45);
+    $("out").textContent = `/* Herman design 1.4 */
+:root {
+  --dom: ${dom};
+  --dark: ${dark};
+  --acc: ${acc};
+
+  /* ${T.c1} */
+  --lift-light:
+    0 0.012em 0 rgb(255 255 255 / 0.35),
+    0 0.05em 0.045em rgb(${rgb(dark)} / 0.3),
+    0 0.08em 0.16em rgb(${rgb(dark)} / 0.12),
+    0 0.2em 0.5em rgb(${rgb(deep)} / 0.12);
+  /* ${T.c2} */
+  --lift-dark:
+    0 0.012em 0 rgb(255 255 255 / 0.18),
+    0 0.035em 0.03em rgb(0 0 0 / 0.55),
+    0 0.1em 0.18em rgb(0 0 0 / 0.4),
+    0 0 0.45em rgb(${rgb(dom)} / 0.22);
+
+  /* ${T.c3} */
+  --grad-dom:
+    radial-gradient(85% 105% at 85% 0%, rgb(255 255 255 / 0.18), transparent 66%),
+    radial-gradient(105% 105% at 0% 100%, rgb(${rgb(dark)} / 0.04), transparent 75%),
+    ${dom};
+  --grad-acc:
+    radial-gradient(85% 115% at 90% 0%, rgb(255 255 255 / 0.23), transparent 66%),
+    radial-gradient(105% 105% at 0% 100%, rgb(${rgb(dark)} / 0.05), transparent 75%),
+    ${acc};
+  --grad-dark:
+    radial-gradient(95% 125% at 10% 0%, rgb(${rgb(deep)} / 0.23), transparent 66%),
+    radial-gradient(105% 105% at 100% 100%, rgb(0 0 0 / 0.15), transparent 75%),
+    ${dark};
+  --grad-paper:
+    radial-gradient(72% 50% at 100% 0%, rgb(${rgb(dom)} / 0.115), transparent 75%),
+    radial-gradient(95% 72% at 0% 100%, rgb(${rgb(dom)} / 0.055), transparent 75%),
+    #ffffff;
+
+  /* ${T.c6} */
+  --section: clamp(4.5rem, 10vw, 9rem);
+  --gutter: clamp(1.1rem, 4vw, 4rem);
+}
+
+h1, h2, h3 { font-family: Sansita, Georgia, serif; font-weight: 800; }
+h1, h2 { text-shadow: var(--lift-light); position: relative; isolation: isolate; width: fit-content; }
+h3 { text-shadow: 0 0.06em 0.05em rgb(${rgb(dark)} / 0.22); }
+.dark h1, .dark h2 { text-shadow: var(--lift-dark); }
+
+/* ${T.c4} */
+h1::after, h2::after {
+  content: ""; position: absolute; z-index: -1; inset: auto 8% -0.16em;
+  height: 0.16em; border-radius: 50%; filter: blur(0.06em); pointer-events: none;
+  background: radial-gradient(closest-side, rgb(${rgb(dark)} / 0.2), transparent);
+}
+.dark h1::after, .dark h2::after { background: radial-gradient(closest-side, rgb(0 0 0 / 0.5), transparent); }
+
+/* ${T.c5} */
+.text-center h1, .text-center h2, h1.text-center, h2.text-center { margin-inline: auto; }`;
+  }
+
+  /* Paleta wybrana w hero albo w przeliczniku: oba zestawy przycisków pokazują to samo. */
+  const mark = (name) => document.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === name)));
+  ids.forEach((i) => $(i).addEventListener("input", () => { mark(""); apply(); }));
+
+  document.querySelectorAll("[data-preset]").forEach((b) =>
+    b.addEventListener("click", () => {
+      presets[b.dataset.preset].forEach((v, n) => ($(ids[n]).value = v));
+      mark(b.dataset.preset);
+      apply();
+    })
+  );
+
+  document.querySelectorAll("[data-layer]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const on = b.getAttribute("aria-pressed") === "true";
+      b.setAttribute("aria-pressed", String(!on));
+      $("spec").classList.toggle("no-" + b.dataset.layer, on);
+    })
+  );
+
+  $("spaces").addEventListener("click", () => {
+    const b = $("spaces");
+    const on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", String(on));
+    $("practice").classList.toggle("show-space", on);
+  });
+
+  /* Przestrzenie: ile pikseli daje każdy odstęp na tym ekranie */
+  const measure = () => document.querySelectorAll(".tok").forEach((t) => {
+    const bar = t.querySelector(".bar");
+    const px = parseFloat(getComputedStyle(bar).width);
+    t.querySelector("output").textContent = Math.round(px) + " px";
+  });
+  addEventListener("resize", measure);
+  measure();
+
+  $("demo-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const b = $("f-send");
+    b.textContent = T.sent;
+    setTimeout(() => (b.textContent = T.send), 2500);
+  });
+
+  $("copy").addEventListener("click", async () => {
+    const btn = $("copy");
+    try {
+      await navigator.clipboard.writeText($("out").textContent);
+      btn.textContent = T.copied;
+    } catch {
+      btn.textContent = T.manual;
+    }
+    setTimeout(() => (btn.textContent = T.copy), 2500);
+  });
+
+  apply();
+}
+</script>
+</body>
+</html>
